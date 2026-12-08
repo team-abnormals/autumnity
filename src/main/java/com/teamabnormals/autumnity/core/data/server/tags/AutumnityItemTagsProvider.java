@@ -43,8 +43,8 @@ public class AutumnityItemTagsProvider extends BlueprintItemTagsProvider {
 		this.copy(BlockTags.SMALL_FLOWERS, ItemTags.SMALL_FLOWERS);
 		this.copy(BlockTags.TALL_FLOWERS, ItemTags.TALL_FLOWERS);
 		this.tag(ItemTags.PIGLIN_REPELLENTS).add(AutumnityBlocks.SOUL_JACK_O_LANTERN.asItem(), AutumnityBlocks.LARGE_SOUL_JACK_O_LANTERN_SLICE.asItem());
-		this.tag(ItemTags.BOATS).add(MAPLE_BOAT.getFirst().get());
-		this.tag(ItemTags.CHEST_BOATS).add(MAPLE_BOAT.getSecond().get());
+		this.tag(ItemTags.BOATS).add(MAPLE_BOAT.get());
+		this.tag(ItemTags.CHEST_BOATS).add(MAPLE_CHEST_BOAT.get());
 		this.tag(BlueprintItemTags.FURNACE_BOATS).add(MAPLE_FURNACE_BOAT.get());
 		this.tag(BlueprintItemTags.LARGE_BOATS).add(LARGE_MAPLE_BOAT.get());
 		this.tag(ItemTags.FOX_FOOD).add(FOUL_BERRIES.get());

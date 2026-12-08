@@ -7,6 +7,7 @@ import com.teamabnormals.autumnity.common.item.TurkeyEggItem;
 import com.teamabnormals.autumnity.core.Autumnity;
 import com.teamabnormals.autumnity.core.AutumnityConfig;
 import com.teamabnormals.autumnity.core.other.AutumnityConstants;
+import com.teamabnormals.autumnity.core.other.AutumnityEnums;
 import com.teamabnormals.autumnity.core.other.tags.AutumnityBannerPatternTags;
 import com.teamabnormals.autumnity.integration.boatload.AutumnityBoatTypes;
 import com.teamabnormals.blueprint.common.item.BlueprintBoatItem;
@@ -30,7 +31,8 @@ import static net.minecraft.world.item.crafting.Ingredient.of;
 public class AutumnityItems {
 	public static final ItemSubRegistryHelper ITEMS = Autumnity.REGISTRY_HELPER.getItemSubHelper();
 
-	public static final Pair<DeferredItem<BlueprintBoatItem>, DeferredItem<BlueprintBoatItem>> MAPLE_BOAT = ITEMS.createBoatAndChestBoatItem("maple", AutumnityBlocks.MAPLE_PLANKS);
+	public static final DeferredItem<Item> MAPLE_BOAT = ITEMS.createItem("maple_boat", () -> new BoatItem(false, AutumnityEnums.MAPLE_BOAT_TYPE.getValue(), new Item.Properties().stacksTo(1)));
+	public static final DeferredItem<Item> MAPLE_CHEST_BOAT = ITEMS.createItem("maple_chest_boat", () -> new BoatItem(true, AutumnityEnums.MAPLE_BOAT_TYPE.getValue(), new Item.Properties().stacksTo(1)));
 	public static final DeferredItem<Item> MAPLE_FURNACE_BOAT = ITEMS.createItem("maple_furnace_boat", ModList.get().isLoaded("boatload") ? AutumnityBoatTypes.MAPLE_FURNACE_BOAT : () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_MAPLE_BOAT = ITEMS.createItem("large_maple_boat", ModList.get().isLoaded("boatload") ? AutumnityBoatTypes.LARGE_MAPLE_BOAT : () -> new Item(new Item.Properties()));
 
@@ -68,7 +70,7 @@ public class AutumnityItems {
 				.addItemsAfter(of(Items.TURTLE_SCUTE), SNAIL_SHELL_PIECE)
 				.addItemsAfter(of(Items.GLOBE_BANNER_PATTERN), MAPLE_LEAF_BANNER_PATTERN, SWIRL_BANNER_PATTERN)
 				.tab(TOOLS_AND_UTILITIES)
-				.addItemsBefore(of(Items.BAMBOO_RAFT), MAPLE_BOAT.getFirst(), MAPLE_BOAT.getSecond())
+				.addItemsBefore(of(Items.BAMBOO_RAFT), MAPLE_BOAT, MAPLE_CHEST_BOAT)
 				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, "boatload"), MAPLE_FURNACE_BOAT, LARGE_MAPLE_BOAT)
 				.tab(COMBAT)
 				.addItemsAfter(of(Items.TURTLE_HELMET), SNAIL_SHELL_CHESTPLATE)

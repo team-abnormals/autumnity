@@ -17,7 +17,7 @@ public class AutumnityItemModelProvider extends BlueprintItemModelProvider {
 	@Override
 	protected void registerModels() {
 		this.generatedItem(
-				MAPLE_BOAT.getFirst(), MAPLE_BOAT.getSecond(), MAPLE_FURNACE_BOAT, LARGE_MAPLE_BOAT,
+				MAPLE_BOAT, MAPLE_CHEST_BOAT, MAPLE_FURNACE_BOAT, LARGE_MAPLE_BOAT,
 				SYRUP_BOTTLE, FOUL_BERRIES, FOUL_BERRY_PIPS, FOUL_SOUP, PUMPKIN_BREAD, AutumnityBlocks.PANCAKE,
 				AutumnityBlocks.SNAIL_GOO, SNAIL_SHELL_PIECE, TURKEY_EGG,
 				MAPLE_LEAF_BANNER_PATTERN, SWIRL_BANNER_PATTERN

@@ -8,3 +8,4 @@
 * Updated water colors for Maple Forests and Pumpkin Fields
 * Fixed Snails being scared of Armor Stands (and added a tag for mobs Snails are scared of)
 * Fixed Snail Shell Chestplate tooltip being misordered
+* Fixed a crash with Advancements Reloaded

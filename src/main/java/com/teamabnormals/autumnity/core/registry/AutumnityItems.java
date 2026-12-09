@@ -1,6 +1,5 @@
 package com.teamabnormals.autumnity.core.registry;
 
-import com.mojang.datafixers.util.Pair;
 import com.teamabnormals.autumnity.common.item.SnailShellChestplateItem;
 import com.teamabnormals.autumnity.common.item.SyrupBottleItem;
 import com.teamabnormals.autumnity.common.item.TurkeyEggItem;
@@ -10,7 +9,6 @@ import com.teamabnormals.autumnity.core.other.AutumnityConstants;
 import com.teamabnormals.autumnity.core.other.AutumnityEnums;
 import com.teamabnormals.autumnity.core.other.tags.AutumnityBannerPatternTags;
 import com.teamabnormals.autumnity.integration.boatload.AutumnityBoatTypes;
-import com.teamabnormals.blueprint.common.item.BlueprintBoatItem;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.AbstractSubRegistryHelper;
 import com.teamabnormals.blueprint.core.util.registry.ItemSubRegistryHelper;

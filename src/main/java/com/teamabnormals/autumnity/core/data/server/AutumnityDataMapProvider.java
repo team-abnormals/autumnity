@@ -5,7 +5,6 @@ import com.teamabnormals.autumnity.core.other.AutumnityDataMaps;
 import com.teamabnormals.autumnity.core.other.AutumnityDataMaps.JackOLantern;
 import com.teamabnormals.autumnity.core.registry.AutumnityBlocks;
 import com.teamabnormals.autumnity.core.registry.AutumnityItems;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Items;

@@ -2,7 +2,6 @@ package com.teamabnormals.autumnity.core.other;
 
 import com.teamabnormals.autumnity.core.registry.AutumnityBlocks;
 import com.teamabnormals.autumnity.core.registry.AutumnityItems;
-import com.teamabnormals.woodworks.core.Woodworks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.color.item.ItemColors;
@@ -11,10 +10,7 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.common.EventBusSubscriber;
 
-@EventBusSubscriber(modid = Woodworks.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class AutumnityClientCompat {
 
 	public static void register() {
@@ -31,7 +27,7 @@ public class AutumnityClientCompat {
 		ItemBlockRenderTypes.setRenderLayer(AutumnityBlocks.TALL_FOUL_BERRY_BUSH.get(), RenderType.cutout());
 		ItemBlockRenderTypes.setRenderLayer(AutumnityBlocks.AUTUMN_CROCUS.get(), RenderType.cutout());
 		ItemBlockRenderTypes.setRenderLayer(AutumnityBlocks.POTTED_AUTUMN_CROCUS.get(), RenderType.cutout());
-		
+
 		ItemBlockRenderTypes.setRenderLayer(AutumnityBlocks.DAHLIA.get(), RenderType.cutout());
 		ItemBlockRenderTypes.setRenderLayer(AutumnityBlocks.POTTED_DAHLIA.get(), RenderType.cutout());
 		ItemBlockRenderTypes.setRenderLayer(AutumnityBlocks.BLACK_DAHLIA.get(), RenderType.cutout());
@@ -60,9 +56,8 @@ public class AutumnityClientCompat {
 		blockcolors.register((state, world, pos, tintIndex) -> world != null && pos != null ? BiomeColors.getAverageFoliageColor(world, pos) : 0xA1C440, AutumnityBlocks.MAPLE_LEAVES.get(), AutumnityBlocks.MAPLE_LEAF_PILE.get());
 
 		itemcolors.register((stack, tintIndex) -> {
-					BlockState blockstate = ((BlockItem) stack.getItem()).getBlock().defaultBlockState();
-					return blockcolors.getColor(blockstate, null, null, tintIndex);
-				},
-				AutumnityBlocks.MAPLE_LEAVES.get(), AutumnityBlocks.MAPLE_LEAF_PILE.get());
+			BlockState blockstate = ((BlockItem) stack.getItem()).getBlock().defaultBlockState();
+			return blockcolors.getColor(blockstate, null, null, tintIndex);
+		}, AutumnityBlocks.MAPLE_LEAVES.get(), AutumnityBlocks.MAPLE_LEAF_PILE.get());
 	}
 }

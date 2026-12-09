@@ -60,9 +60,9 @@ sourceSets.main.resources {
 dependencies {
     implementation "com.teamabnormals:blueprint:${mc_version}-${blueprint}"
 
-    implementation("com.teamabnormals:boatload:${mc_version}-${boatload}")
-    implementation("com.teamabnormals:gallery:${mc_version}-${gallery}")
-    implementation("com.teamabnormals:woodworks:${mc_version}-${woodworks}")
+    implementation "com.teamabnormals:boatload:${mc_version}-${boatload}"
+    implementation "com.teamabnormals:gallery:${mc_version}-${gallery}"
+    implementation "com.teamabnormals:woodworks:${mc_version}-${woodworks}"
 
     compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei}"
     runtimeOnly "mezz.jei:jei-${mc_version}-neoforge:${jei}"
@@ -116,14 +116,14 @@ publishMods {
     changelog = providers.fileContents(layout.projectDirectory.file("changelog.md")).asText
     type = STABLE
     modLoaders.add("neoforge")
-    version = project.mod_version
-    displayName = "${project.mod_name} ${project.mc_version} - ${project.mod_version}"
+    version = mod_version
+    displayName = "${mod_name} ${mc_version} - ${mod_version}"
 
     modrinth {
         announcementTitle = "<:modrinth:1428950505010364517> Download from Modrinth!"
         accessToken = providers.gradleProperty("MODRINTH_API_KEY")
-        projectId = project.modrinth_id
-        minecraftVersions.add(project.mc_version)
+        projectId = modrinth_id
+        minecraftVersions.add(mc_version)
         environment = CLIENT_AND_SERVER
         requires("blueprint")
     }
@@ -131,24 +131,24 @@ publishMods {
     curseforge {
         announcementTitle = "<:curseforge:1428950488358850581> Download from CurseForge!"
         accessToken = providers.gradleProperty("CURSEFORGE_API_KEY")
-        projectId = project.curseforge_id
-        projectSlug = project.mod_id
-        minecraftVersions.add(project.mc_version)
+        projectId = curseforge_id
+        projectSlug = mod_id
+        minecraftVersions.add(mc_version)
         client = true
         server = true
         requires("blueprint")
     }
 
-    discord() {
+    discord {
         webhookUrl = providers.gradleProperty("DISCORD_WEBHOOK")
         dryRunWebhookUrl = providers.gradleProperty("DISCORD_WEBHOOK_ALT")
         username = "Team Abnormals"
         content = changelog.map {
-            "## ${project.mod_name} ${project.mc_version} - ${project.mod_version}\n" + it
+            "## ${mod_name} ${mc_version} - ${mod_version}\n" + it
         }
         style {
             look = "MODERN"
-            thumbnailUrl = "https://i.slabfi.sh/icon_border/${project.mod_id}.png"
+            thumbnailUrl = "https://i.slabfi.sh/icon_border/${mod_id}.png"
             color = "#537db5"
         }
     }

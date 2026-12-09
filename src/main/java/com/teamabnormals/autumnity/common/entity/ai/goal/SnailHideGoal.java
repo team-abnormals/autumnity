@@ -7,7 +7,6 @@ import com.teamabnormals.autumnity.core.registry.AutumnityItems;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.animal.MushroomCow;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.EnumSet;

@@ -6,6 +6,8 @@
 * Removed Sap Bottles, Sappy Maple Logs now directly give Syrup Bottles
 * Removed Green and Yellow Maples from Windswept Forests
 * Updated water colors for Maple Forests and Pumpkin Fields
+* Updated Boatload support
+* Updated Gallery support
 * Fixed Snails being scared of Armor Stands (and added a tag for mobs Snails are scared of)
 * Fixed Snail Shell Chestplate tooltip being misordered
-* Fixed a crash with Advancements Reloaded
+* Fixed some issues with advancement requirements

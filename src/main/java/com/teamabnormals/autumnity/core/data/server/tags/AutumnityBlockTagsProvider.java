@@ -84,6 +84,8 @@ public class AutumnityBlockTagsProvider extends BlockTagsProvider {
 		this.tag(BlueprintBlockTags.WOODEN_LADDERS).add(MAPLE_LADDER.get());
 		this.tag(BlueprintBlockTags.WOODEN_BOOKSHELVES).add(MAPLE_BOOKSHELF.get());
 		this.tag(BlueprintBlockTags.WOODEN_CHISELED_BOOKSHELVES).add(CHISELED_MAPLE_BOOKSHELF.get());
+		this.tag(BlueprintBlockTags.WOODEN_CABINETS).add(MAPLE_CABINET.get());
+		this.tag(BlueprintBlockTags.WOODEN_SHELVES).add(MAPLE_SHELF.get());
 		this.tag(BlueprintBlockTags.LEAF_PILES).add(MAPLE_LEAF_PILE.get(), YELLOW_MAPLE_LEAF_PILE.get(), ORANGE_MAPLE_LEAF_PILE.get(), RED_MAPLE_LEAF_PILE.get());
 
 		this.tag(Tags.Blocks.STORAGE_BLOCKS).add(SNAIL_SHELL_BLOCK.get(), SNAIL_GOO_BLOCK.get(), FOUL_BERRY_BASKET.get(), TURKEY_EGG_CRATE.get());

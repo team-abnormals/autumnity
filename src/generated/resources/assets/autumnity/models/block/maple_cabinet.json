@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "autumnity:block/maple_cabinet_front",
+    "side": "autumnity:block/maple_cabinet_side",
+    "top": "autumnity:block/maple_cabinet_top"
+  }
+}

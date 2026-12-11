@@ -4,11 +4,13 @@ import com.google.common.collect.Maps;
 import com.teamabnormals.autumnity.core.Autumnity;
 import com.teamabnormals.autumnity.core.AutumnityConfig;
 import com.teamabnormals.autumnity.core.other.AutumnityBlockFamilies;
+import com.teamabnormals.autumnity.core.other.AutumnityConstants;
 import com.teamabnormals.autumnity.core.other.tags.AutumnityItemTags;
 import com.teamabnormals.autumnity.core.registry.AutumnityBlocks;
 import com.teamabnormals.autumnity.core.registry.AutumnityConditions;
 import com.teamabnormals.autumnity.core.registry.AutumnityItems;
 import com.teamabnormals.autumnity.integration.boatload.AutumnityBoatTypes;
+import com.teamabnormals.autumnity.integration.farmersdelight.FDRecipeProvider;
 import com.teamabnormals.blueprint.core.api.conditions.BlueprintAndCondition;
 import com.teamabnormals.blueprint.core.api.conditions.ConfigValueCondition;
 import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
@@ -47,7 +49,7 @@ public class AutumnityRecipeProvider extends BlueprintRecipeProvider {
 	}
 
 	@Override
-	public void buildRecipes(RecipeOutput output) {
+	public void buildRecipes(RecipeOutput output, Provider provider) {
 		conversionRecipe(output, Items.MAGENTA_DYE, AUTUMN_CROCUS.get(), "magenta_dye");
 		conversionRecipe(output, Items.RED_DYE, DAHLIA.get(), "red_dye", 2);
 		conversionRecipe(output, Items.PURPLE_DYE, BLACK_DAHLIA.get(), "purple_dye", 2);
@@ -107,6 +109,8 @@ public class AutumnityRecipeProvider extends BlueprintRecipeProvider {
 		woodFromLogs(output, STRIPPED_MAPLE_WOOD.get(), STRIPPED_MAPLE_LOG.get());
 		woodFromLogs(output, SAPPY_MAPLE_WOOD.get(), SAPPY_MAPLE_LOG.get());
 		hangingSign(output, MAPLE_HANGING_SIGNS.getFirst().get(), STRIPPED_MAPLE_LOG.get());
+		cabinet(output, MAPLE_CABINET, MAPLE_SLAB, MAPLE_TRAPDOOR);
+		shelf(output, MAPLE_SHELF, STRIPPED_MAPLE_LOG);
 		leafPileRecipes(output, MAPLE_LEAVES.get(), MAPLE_LEAF_PILE.get());
 		leafPileRecipes(output, YELLOW_MAPLE_LEAVES.get(), YELLOW_MAPLE_LEAF_PILE.get());
 		leafPileRecipes(output, ORANGE_MAPLE_LEAVES.get(), ORANGE_MAPLE_LEAF_PILE.get());
@@ -115,6 +119,8 @@ public class AutumnityRecipeProvider extends BlueprintRecipeProvider {
 		BoatloadRecipeProvider.boatRecipes(output, AutumnityBoatTypes.MAPLE);
 		WoodworksRecipeProvider.baseRecipes(output, MAPLE_PLANKS.get(), MAPLE_SLAB.get(), MAPLE_BOARDS.get(), MAPLE_BOOKSHELF.get(), CHISELED_MAPLE_BOOKSHELF.get(), MAPLE_LADDER.get(), MAPLE_BEEHIVE.get(), MAPLE_CHEST.get(), TRAPPED_MAPLE_CHEST.get(), Autumnity.MOD_ID);
 		WoodworksRecipeProvider.sawmillRecipes(output, AutumnityBlockFamilies.MAPLE_PLANKS_FAMILY, AutumnityItemTags.MAPLE_LOGS, MAPLE_BOARDS.get(), MAPLE_LADDER.get(), Autumnity.MOD_ID);
+
+		if (AutumnityConstants.farmersDelight()) FDRecipeProvider.addRecipes(output, provider);
 	}
 
 	public static void foodCookingRecipes(RecipeOutput recipeOutput, ItemLike input, ItemLike output) {

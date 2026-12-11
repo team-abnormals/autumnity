@@ -9,6 +9,7 @@ import com.teamabnormals.autumnity.core.other.AutumnityConstants;
 import com.teamabnormals.autumnity.core.other.AutumnityEnums;
 import com.teamabnormals.autumnity.core.other.tags.AutumnityBannerPatternTags;
 import com.teamabnormals.autumnity.integration.boatload.AutumnityBoatTypes;
+import com.teamabnormals.autumnity.integration.farmersdelight.FDIntegration;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.AbstractSubRegistryHelper;
 import com.teamabnormals.blueprint.core.util.registry.ItemSubRegistryHelper;
@@ -79,6 +80,8 @@ public class AutumnityItems {
 				.predicate(event -> event.getTabKey() == NATURAL_BLOCKS && AutumnityConfig.COMMON.foulBerriesRequirePips.get())
 				.editor(event -> event.remove(new ItemStack(FOUL_BERRIES.get()), TabVisibility.PARENT_AND_SEARCH_TABS))
 				.addItemsAfter(AutumnityBlocks.ofID(AutumnityConstants.SWEET_BERRY_PIPS, "berry_good"), FOUL_BERRY_PIPS);
+
+		if (AutumnityConstants.farmersDelight()) FDIntegration.setupTabEditors();
 	}
 
 	public static class AutumnityFoods {

@@ -40,5 +40,7 @@ public class AutumnityBlockStateProvider extends BlueprintBlockStateProvider {
 
 		this.woodworksBlocks(MAPLE_PLANKS, MAPLE_BOARDS, MAPLE_LADDER, MAPLE_BOOKSHELF, MAPLE_BEEHIVE, MAPLE_CHEST, TRAPPED_MAPLE_CHEST);
 		this.chiseledBookshelfBlock(CHISELED_MAPLE_BOOKSHELF, BOTTOM_BOOKSHELF_POSITIONS);
+		this.shelfBlock(MAPLE_SHELF, STRIPPED_MAPLE_LOG);
+		this.cabinetBlock(MAPLE_CABINET);
 	}
 }

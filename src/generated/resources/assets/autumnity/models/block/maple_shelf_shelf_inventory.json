@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_inventory",
+  "textures": {
+    "all": "autumnity:block/maple_shelf",
+    "particle": "autumnity:block/stripped_maple_log"
+  }
+}

@@ -5,9 +5,9 @@ import com.teamabnormals.autumnity.common.block.*;
 import com.teamabnormals.autumnity.core.Autumnity;
 import com.teamabnormals.autumnity.core.other.AutumnityConstants;
 import com.teamabnormals.autumnity.core.other.AutumnityTreeGrowers;
-import com.teamabnormals.blueprint.common.block.BlueprintBeehiveBlock;
-import com.teamabnormals.blueprint.common.block.BlueprintDirectionalBlock;
-import com.teamabnormals.blueprint.common.block.LeafPileBlock;
+import com.teamabnormals.autumnity.integration.farmersdelight.FDIntegration;
+import com.teamabnormals.autumnity.integration.vanillabackport.VBIntegration;
+import com.teamabnormals.blueprint.common.block.*;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintChestBlock;
 import com.teamabnormals.blueprint.common.block.chest.BlueprintTrappedChestBlock;
 import com.teamabnormals.blueprint.common.block.sign.BlueprintCeilingHangingSignBlock;
@@ -111,6 +111,8 @@ public class AutumnityBlocks {
 	public static final DeferredBlock<Block> MAPLE_BEEHIVE = BLOCKS.createBlock("maple_beehive", () -> new BlueprintBeehiveBlock(AutumnityProperties.MAPLE.beehive()));
 	public static final DeferredBlock<BlueprintChestBlock> MAPLE_CHEST = BLOCKS.createChestBlock("maple", AutumnityProperties.MAPLE.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_MAPLE_CHEST = BLOCKS.createTrappedChestBlock("maple", AutumnityProperties.MAPLE.chest());
+	public static final DeferredBlock<Block> MAPLE_CABINET = BLOCKS.createBlock("maple_cabinet", AutumnityConstants.farmersDelight() ? FDIntegration.MAPLE_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> MAPLE_SHELF = BLOCKS.createBlock("maple_shelf", AutumnityConstants.vanillaBackport() ? VBIntegration.MAPLE_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> MAPLE_LEAVES = BLOCKS.createBlock("maple_leaves", () -> new MapleLeavesBlock(AutumnityProperties.MAPLE.leaves()));
 	public static final DeferredBlock<Block> MAPLE_SAPLING = BLOCKS.createBlock("maple_sapling", () -> new SaplingBlock(AutumnityTreeGrowers.MAPLE, AutumnityProperties.MAPLE.sapling()));

@@ -16,15 +16,12 @@ import com.teamabnormals.blueprint.common.block.sign.BlueprintWallHangingSignBlo
 import com.teamabnormals.blueprint.common.block.sign.BlueprintWallSignBlock;
 import com.teamabnormals.blueprint.core.api.BlockSetTypeRegistryHelper;
 import com.teamabnormals.blueprint.core.api.WoodTypeRegistryHelper;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.PropertyUtil;
 import com.teamabnormals.blueprint.core.util.PropertyUtil.WoodSetProperties;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -34,9 +31,10 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
-import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 
+import static com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator.Entry.modLoaded;
+import static com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator.Entry.ofID;
 import static net.minecraft.world.item.CreativeModeTabs.*;
 import static net.minecraft.world.item.crafting.Ingredient.of;
 
@@ -111,8 +109,8 @@ public class AutumnityBlocks {
 	public static final DeferredBlock<Block> MAPLE_BEEHIVE = BLOCKS.createBlock("maple_beehive", () -> new BlueprintBeehiveBlock(AutumnityProperties.MAPLE.beehive()));
 	public static final DeferredBlock<BlueprintChestBlock> MAPLE_CHEST = BLOCKS.createChestBlock("maple", AutumnityProperties.MAPLE.chest());
 	public static final DeferredBlock<BlueprintTrappedChestBlock> TRAPPED_MAPLE_CHEST = BLOCKS.createTrappedChestBlock("maple", AutumnityProperties.MAPLE.chest());
-	public static final DeferredBlock<Block> MAPLE_CABINET = BLOCKS.createBlock("maple_cabinet", AutumnityConstants.farmersDelight() ? FDIntegration.MAPLE_CABINET : BlueprintCabinetBlock::new);
-	public static final DeferredBlock<Block> MAPLE_SHELF = BLOCKS.createBlock("maple_shelf", AutumnityConstants.vanillaBackport() ? VBIntegration.MAPLE_SHELF : BlueprintShelfBlock::new);
+	public static final DeferredBlock<Block> MAPLE_CABINET = BLOCKS.createBlock("maple_cabinet", CompatUtil.farmersDelight() ? FDIntegration.MAPLE_CABINET : BlueprintCabinetBlock::new);
+	public static final DeferredBlock<Block> MAPLE_SHELF = BLOCKS.createBlock("maple_shelf", CompatUtil.vanillaBackport() ? VBIntegration.MAPLE_SHELF : BlueprintShelfBlock::new);
 
 	public static final DeferredBlock<Block> MAPLE_LEAVES = BLOCKS.createBlock("maple_leaves", () -> new MapleLeavesBlock(AutumnityProperties.MAPLE.leaves()));
 	public static final DeferredBlock<Block> MAPLE_SAPLING = BLOCKS.createBlock("maple_sapling", () -> new SaplingBlock(AutumnityTreeGrowers.MAPLE, AutumnityProperties.MAPLE.sapling()));
@@ -140,7 +138,7 @@ public class AutumnityBlocks {
 				.addItemsBefore(of(Items.CAKE), PANCAKE)
 				.tab(BUILDING_BLOCKS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK), MAPLE_LOG, MAPLE_WOOD, STRIPPED_MAPLE_LOG, STRIPPED_MAPLE_WOOD, SAPPY_MAPLE_LOG, SAPPY_MAPLE_WOOD, MAPLE_PLANKS)
-				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, "woodworks"), MAPLE_BOARDS)
+				.addItemsBefore(modLoaded(Blocks.BAMBOO_BLOCK, CompatUtil.WOODWORKS), MAPLE_BOARDS)
 				.addItemsBefore(of(Blocks.BAMBOO_BLOCK), MAPLE_STAIRS, MAPLE_SLAB, MAPLE_FENCE, MAPLE_FENCE_GATE, MAPLE_DOOR, MAPLE_TRAPDOOR, MAPLE_PRESSURE_PLATE, MAPLE_BUTTON)
 				.addItemsBefore(of(Blocks.SEA_LANTERN), SNAIL_SHELL_BLOCK,
 						SNAIL_SHELL_BRICKS, SNAIL_SHELL_BRICK_STAIRS, SNAIL_SHELL_BRICK_SLAB, SNAIL_SHELL_BRICK_WALL, CHISELED_SNAIL_SHELL_BRICKS,
@@ -157,8 +155,8 @@ public class AutumnityBlocks {
 				.addItemsAfter(of(Blocks.PUMPKIN), LARGE_PUMPKIN_SLICE)
 				.addItemsAfter(of(Blocks.CARVED_PUMPKIN), CARVED_LARGE_PUMPKIN_SLICE)
 				.addItemsAfter(of(Blocks.JACK_O_LANTERN), REDSTONE_JACK_O_LANTERN, LARGE_REDSTONE_JACK_O_LANTERN_SLICE)
-				.addItemsAfter(modLoaded(Blocks.JACK_O_LANTERN, "caverns_and_chasms"), CUPRIC_JACK_O_LANTERN, LARGE_CUPRIC_JACK_O_LANTERN_SLICE)
-				.addItemsAfter(modLoaded(Blocks.JACK_O_LANTERN, "endergetic"), ENDER_JACK_O_LANTERN, LARGE_ENDER_JACK_O_LANTERN_SLICE)
+				.addItemsAfter(modLoaded(Blocks.JACK_O_LANTERN, AutumnityConstants.CAVERNS_AND_CHASMS), CUPRIC_JACK_O_LANTERN, LARGE_CUPRIC_JACK_O_LANTERN_SLICE)
+				.addItemsAfter(modLoaded(Blocks.JACK_O_LANTERN, AutumnityConstants.ENDERGETIC), ENDER_JACK_O_LANTERN, LARGE_ENDER_JACK_O_LANTERN_SLICE)
 				.addItemsAfter(of(Blocks.JACK_O_LANTERN), LARGE_JACK_O_LANTERN_SLICE, SOUL_JACK_O_LANTERN, LARGE_SOUL_JACK_O_LANTERN_SLICE)
 				.tab(FUNCTIONAL_BLOCKS)
 				.addItemsBefore(of(Blocks.BAMBOO_SIGN), MAPLE_SIGNS.getFirst(), MAPLE_HANGING_SIGNS.getFirst())
@@ -167,34 +165,25 @@ public class AutumnityBlocks {
 				.tab(INGREDIENTS)
 				.addItemsAfter(of(Items.SLIME_BALL), SNAIL_GOO);
 
-		CreativeModeTabContentsPopulator.mod("berry_good_1")
+		CreativeModeTabContentsPopulator.mod(AutumnityConstants.BERRY_GOOD + Autumnity.MOD_ID)
 				.tab(NATURAL_BLOCKS)
 				.addItemsAfter(ofID(AutumnityConstants.SWEET_BERRY_BASKET), FOUL_BERRY_BASKET);
 
-		CreativeModeTabContentsPopulator.mod("incubation_1")
+		CreativeModeTabContentsPopulator.mod(AutumnityConstants.INCUBATION + Autumnity.MOD_ID)
 				.tab(NATURAL_BLOCKS)
 				.addItemsAfter(ofID(AutumnityConstants.CHICKEN_EGG_CRATE), TURKEY_EGG_CRATE);
 
-		CreativeModeTabContentsPopulator.mod("woodworks_1")
+		CreativeModeTabContentsPopulator.mod(CompatUtil.WOODWORKS + Autumnity.MOD_ID)
 				.tab(FUNCTIONAL_BLOCKS)
-				.addItemsBefore(ofID(AutumnityConstants.BAMBOO_LADDER), MAPLE_LADDER)
-				.addItemsBefore(ofID(AutumnityConstants.BAMBOO_BEEHIVE), MAPLE_BEEHIVE)
-				.addItemsBefore(ofID(AutumnityConstants.BAMBOO_BOOKSHELF), MAPLE_BOOKSHELF, CHISELED_MAPLE_BOOKSHELF)
-				.addItemsBefore(ofID(AutumnityConstants.BAMBOO_CLOSET), MAPLE_CHEST)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_LADDER), MAPLE_LADDER)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_BEEHIVE), MAPLE_BEEHIVE)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_BOOKSHELF), MAPLE_BOOKSHELF, CHISELED_MAPLE_BOOKSHELF)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_CLOSET), MAPLE_CHEST)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_SHELF), AutumnityBlocks.MAPLE_SHELF)
 				.tab(REDSTONE_BLOCKS)
-				.addItemsBefore(ofID(AutumnityConstants.TRAPPED_BAMBOO_CLOSET), TRAPPED_MAPLE_CHEST);
-	}
-
-	public static Predicate<ItemStack> modLoaded(ItemLike item, String... modids) {
-		return stack -> of(item).test(stack) && BlockSubRegistryHelper.areModsLoaded(modids);
-	}
-
-	public static Predicate<ItemStack> ofID(ResourceLocation location, ItemLike fallback, String... modids) {
-		return stack -> (BlockSubRegistryHelper.areModsLoaded(modids) ? of(BuiltInRegistries.ITEM.get(location)) : of(fallback)).test(stack);
-	}
-
-	public static Predicate<ItemStack> ofID(ResourceLocation location, String... modids) {
-		return stack -> (BlockSubRegistryHelper.areModsLoaded(modids) && of(BuiltInRegistries.ITEM.get(location)).test(stack));
+				.addItemsBefore(ofID(CompatUtil.TRAPPED_BAMBOO_CLOSET), TRAPPED_MAPLE_CHEST)
+				.tab(CompatUtil.FARMERS_DELIGHT_TAB)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_CABINET), AutumnityBlocks.MAPLE_CABINET);
 	}
 
 	public static final class AutumnityProperties {

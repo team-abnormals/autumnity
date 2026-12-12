@@ -6,10 +6,10 @@ import com.teamabnormals.autumnity.core.data.server.*;
 import com.teamabnormals.autumnity.core.data.server.tags.*;
 import com.teamabnormals.autumnity.core.other.AutumnityClientCompat;
 import com.teamabnormals.autumnity.core.other.AutumnityCompat;
-import com.teamabnormals.autumnity.core.other.AutumnityConstants;
 import com.teamabnormals.autumnity.core.registry.*;
 import com.teamabnormals.autumnity.integration.farmersdelight.FDIntegration;
 import com.teamabnormals.autumnity.integration.vanillabackport.VBIntegration;
+import com.teamabnormals.blueprint.core.util.CompatUtil;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.DataGenerator;
@@ -51,8 +51,8 @@ public class Autumnity {
 
 		container.registerConfig(ModConfig.Type.COMMON, AutumnityConfig.COMMON_SPEC);
 
-		if (AutumnityConstants.farmersDelight()) bus.register(FDIntegration.class);
-		if (AutumnityConstants.vanillaBackport()) bus.register(VBIntegration.class);
+		if (CompatUtil.farmersDelight()) bus.register(FDIntegration.class);
+		if (CompatUtil.vanillaBackport()) bus.register(VBIntegration.class);
 	}
 
 	private void commonSetup(FMLCommonSetupEvent event) {

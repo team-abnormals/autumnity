@@ -3,7 +3,6 @@ package com.teamabnormals.autumnity.integration.farmersdelight;
 import com.teamabnormals.autumnity.core.Autumnity;
 import com.teamabnormals.autumnity.core.data.server.AutumnityRecipeProvider;
 import com.teamabnormals.autumnity.core.registry.AutumnityBlocks;
-import com.teamabnormals.autumnity.core.registry.AutumnityItems;
 import com.teamabnormals.autumnity.integration.boatload.AutumnityBoatTypes;
 import com.teamabnormals.blueprint.core.api.conditions.BlueprintAndCondition;
 import com.teamabnormals.boatload.core.api.BoatloadBoatType;
@@ -41,7 +40,7 @@ public abstract class FDRecipeProvider extends AutumnityRecipeProvider {
 		super(output, registries);
 	}
 
-	public static void addRecipes(RecipeOutput output, Provider provider) {
+	public static void addRecipes(RecipeOutput output) {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, PUMPKIN_BREAD, 2)
 				.requires(SYRUP_BOTTLE).requires(ModItems.PUMPKIN_SLICE.get())
 				.requires(Items.WHEAT, 2).unlockedBy(getHasName(SYRUP_BOTTLE), has(SYRUP_BOTTLE))

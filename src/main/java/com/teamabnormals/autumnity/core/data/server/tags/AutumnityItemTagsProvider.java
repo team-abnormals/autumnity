@@ -66,6 +66,7 @@ public class AutumnityItemTagsProvider extends BlueprintItemTagsProvider {
 		this.tag(ItemTags.MEAT).add(AutumnityBlocks.TURKEY.asItem(), TURKEY_PIECE.get(), AutumnityBlocks.COOKED_TURKEY.asItem(), COOKED_TURKEY_PIECE.get());
 
 		this.tag(Tags.Items.FOODS).addTag(FOODS_PASTRY).add(SYRUP_BOTTLE.get());
+		this.tag(Tags.Items.FOODS_BERRY).add(FOUL_BERRIES.get());
 		this.tag(Tags.Items.FOODS_COOKED_MEAT).addTag(FOODS_COOKED_TURKEY);
 		this.tag(Tags.Items.FOODS_RAW_MEAT).addTag(FOODS_RAW_TURKEY);
 		this.tag(Tags.Items.FOODS_EDIBLE_WHEN_PLACED).add(AutumnityBlocks.TURKEY.asItem(), AutumnityBlocks.COOKED_TURKEY.asItem(), AutumnityBlocks.PANCAKE.asItem());

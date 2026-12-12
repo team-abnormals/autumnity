@@ -179,11 +179,11 @@ public class AutumnityBlocks {
 				.addItemsBefore(ofID(CompatUtil.BAMBOO_BEEHIVE), MAPLE_BEEHIVE)
 				.addItemsBefore(ofID(CompatUtil.BAMBOO_BOOKSHELF), MAPLE_BOOKSHELF, CHISELED_MAPLE_BOOKSHELF)
 				.addItemsBefore(ofID(CompatUtil.BAMBOO_CLOSET), MAPLE_CHEST)
-				.addItemsBefore(ofID(CompatUtil.BAMBOO_SHELF), AutumnityBlocks.MAPLE_SHELF)
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_SHELF), MAPLE_SHELF)
 				.tab(REDSTONE_BLOCKS)
 				.addItemsBefore(ofID(CompatUtil.TRAPPED_BAMBOO_CLOSET), TRAPPED_MAPLE_CHEST)
 				.tab(CompatUtil.FARMERS_DELIGHT_TAB)
-				.addItemsBefore(ofID(CompatUtil.BAMBOO_CABINET), AutumnityBlocks.MAPLE_CABINET);
+				.addItemsBefore(ofID(CompatUtil.BAMBOO_CABINET), MAPLE_CABINET);
 	}
 
 	public static final class AutumnityProperties {

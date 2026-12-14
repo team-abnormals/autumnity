@@ -14,7 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
 
-@EventBusSubscriber(modid = Autumnity.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = Autumnity.MOD_ID, value = Dist.CLIENT)
 public class AutumnityModelLayers {
 	public static final ModelLayerLocation SNAIL = register("snail");
 	public static final ModelLayerLocation TURKEY = register("turkey");

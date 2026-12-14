@@ -13,7 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
-@EventBusSubscriber(modid = Autumnity.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = Autumnity.MOD_ID)
 public class AutumnityDataMaps {
 	public static final DataMapType<Item, JackOLantern> JACK_O_LANTERNS = DataMapType.builder(Autumnity.location("jack_o_lanterns"), Registries.ITEM, JackOLantern.CODEC).synced(JackOLantern.CODEC, false).build();
 
